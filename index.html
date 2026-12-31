@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c3d42">
+<title>Wedding invitation</title>
+<meta name="description" content="Tap to open the invitation.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ananya weds Rohan">
+<meta property="og:description" content="Tap to open the invitation. Sample, in Hindi and English.">
+<meta property="og:url" content="https://virajkvk18.github.io/wedding-invite/">
+<meta property="og:image" content="https://virajkvk18.github.io/wedding-invite/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0c3d42;--teal2:#14565b;--rani:#c01f5d;--gold:#f2b441;--pale:#fff1f3;--ink:#0d3337;--display:"Rozha One",Georgia,serif;--body:"Mukta",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:var(--body);font-size:18px;line-height:1.55;color:var(--ink);background:#082c30}
+body.shut{overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+button,.btn{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.card{position:relative;max-width:480px;margin:0 auto;background:var(--pale);overflow:hidden}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.15;text-wrap:balance}
+
+/* hero */
+.hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#4a1240;color:#fff6e6;text-align:center}
+.hero svg.scene,.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero canvas{pointer-events:none}
+.names{position:absolute;left:14%;right:14%;top:27%}
+.names h1{font-size:clamp(44px,14vw,66px);line-height:1.08;text-shadow:0 2px 18px rgba(60,5,45,.45)}
+.names h1>span{white-space:nowrap}
+.names .and{display:block;font-size:.5em;color:var(--gold);line-height:1.2}
+.names p{margin-top:14px;font-weight:500;font-size:18px;text-shadow:0 1px 10px rgba(60,5,45,.6)}
+.lang{position:absolute;z-index:4;right:16px;bottom:18px;min-width:64px;min-height:44px;border:1px solid var(--gold);border-radius:22px;background:var(--teal);color:#fff6e6;padding:0 16px}
+.sample{position:absolute;z-index:4;left:16px;bottom:18px;min-height:44px;padding:0 16px;border-radius:22px;background:var(--teal);display:flex;align-items:center;font-size:16px;color:#fff6e6}
+.sway{transform-box:fill-box;transform-origin:50% 0;animation:sway 5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}
+.glow{animation:glow 2.6s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.45}to{opacity:1}}
+.boat{animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-22px)}to{transform:translateX(26px)}}
+
+/* doors */
+.doors{position:absolute;inset:0;z-index:5;perspective:1300px;height:100vh;height:100svh;min-height:600px;transition:visibility 0s 1.7s}
+.door{position:absolute;top:0;bottom:0;width:50.2%;background-color:var(--teal);transition:transform 1.6s cubic-bezier(.6,.02,.25,1);backface-visibility:hidden;border:0 solid var(--gold)}
+.door.l{left:0;transform-origin:0 50%;border-right-width:2px}
+.door.r{right:0;transform-origin:100% 50%;border-left-width:2px}
+.door svg{position:absolute;inset:0;width:100%;height:100%}
+.open .door.l{transform:rotateY(-104deg)}
+.open .door.r{transform:rotateY(104deg)}
+.open.doors{visibility:hidden}
+.seal{position:absolute;left:50%;top:50%;z-index:2;width:172px;height:172px;margin:-86px 0 0 -86px;border-radius:50%;border:3px solid var(--gold);background:var(--rani);color:#fff6e6;box-shadow:0 0 0 7px var(--teal),0 0 0 9px var(--gold),0 14px 34px rgba(0,0,0,.45);transition:opacity .35s,transform .35s;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.seal b{font-family:var(--display);font-weight:400;font-size:44px;line-height:1.15}
+.seal span{font-size:16px;font-weight:500}
+.open .seal{opacity:0;transform:scale(.8)}
+
+/* message */
+.msg{padding:64px 28px 56px;text-align:center}
+.msg>p{font-family:var(--display);font-size:25px;line-height:1.42;color:var(--rani);text-wrap:balance}
+.fam{display:grid;gap:22px;margin-top:36px}
+.fam dt{font-size:16px;color:#3c6266}
+.fam dd{margin:0;font-size:21px;font-weight:700}
+.count{display:grid;grid-template-columns:repeat(4,1fr);background:var(--teal);color:#fff6e6;text-align:center;padding:26px 12px}
+.count b{display:block;font-family:var(--display);font-weight:400;font-size:38px;line-height:1.1;color:var(--gold);font-variant-numeric:tabular-nums}
+.count span{font-size:16px}
+.count p{grid-column:1/-1;font-family:var(--display);font-size:26px}
+
+/* events */
+.ev{position:relative;padding:58px 28px 50px;display:grid;grid-template-columns:104px 1fr;gap:20px;background:var(--bg);color:var(--fg)}
+.ev::before{content:"";position:absolute;left:0;right:0;top:-1px;height:20px;background:radial-gradient(circle at 50% 0,var(--prev) 0 19px,transparent 19.6px) 50% 0/40px 20px repeat-x}
+.ev .num{font-family:var(--display);font-size:74px;line-height:.9;color:var(--hi);font-variant-numeric:lining-nums}
+.ev .mon{font-size:16px;line-height:1.3;margin-top:8px}
+.ev h3{font-size:36px}
+.ev p{margin-top:6px}
+.ev .time{font-weight:700}
+.ev svg{position:absolute;right:20px;top:38px;width:58px;height:58px;color:var(--hi)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:6px 22px;border-radius:24px;border:1.5px solid currentColor;background:transparent;color:inherit;text-decoration:none;font-weight:700}
+.ev .btn{margin-top:16px}
+.mehndi{--bg:#1d5b34;--fg:#f0fae6;--hi:#b9dc6a}
+.haldi{--bg:#f7b928;--fg:#4a2500;--hi:#a83a00}
+.sangeet{--bg:#4a1460;--fg:#fbeaff;--hi:#ff8fc0}
+.phere{--bg:#ab1530;--fg:#fff0e4;--hi:#ffc651}
+.reception{--bg:#0c3d42;--fg:#e9fbf8;--hi:#f2b441}
+
+/* rsvp */
+.rsvp{padding:64px 28px 60px}
+.rsvp h2{font-size:38px;color:var(--rani)}
+.rsvp>p{margin-top:8px}
+form{display:grid;gap:18px;margin-top:26px}
+label{display:grid;gap:6px;font-weight:700}
+input,select{width:100%;min-height:52px;padding:8px 14px;border:1.5px solid #6b8b8e;border-radius:10px;background:#fff;font-weight:400}
+.btn.fill{background:var(--rani);border-color:var(--rani);color:#fff;width:100%;min-height:54px;border-radius:27px}
+.btn.wide{width:100%;margin-top:14px;min-height:54px;border-radius:27px}
+footer{background:var(--rani);color:#fff;text-align:center;padding:40px 28px 48px;font-family:var(--display);font-size:28px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.door{transition-duration:.01s}.doors{transition:none}}
+</style>
+</head>
+<body class="shut">
+<main class="card">
+  <div class="doors" id="doors">
+    <div class="door l"></div><div class="door r"></div>
+    <button class="seal" id="seal"><b id="mono"></b><span data-t="open"></span></button>
+  </div>
+  <div id="inside" inert>
+    <section class="hero">
+      <svg class="scene" viewBox="0 0 400 820" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d0f3d"/><stop offset=".42" stop-color="#a81d5b"/><stop offset=".78" stop-color="#ee6a3f"/><stop offset="1" stop-color="#fbc35a"/></linearGradient>
+          <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8704a"/><stop offset=".35" stop-color="#8e2058"/><stop offset="1" stop-color="#2d0d3a"/></linearGradient>
+          <radialGradient id="halo"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="400" height="600" fill="url(#sky)"/>
+        <circle cx="200" cy="582" r="130" fill="url(#halo)"/><circle cx="200" cy="582" r="42" fill="#ffe7a0"/>
+        <g id="far" fill="#8a1c55"></g><g id="near" fill="#5a1248"></g>
+        <rect y="598" width="400" height="222" fill="url(#lake)"/>
+        <g id="ripples" stroke="#ffd98a" stroke-linecap="round"></g>
+        <g class="boat"><path d="M150 668q50 24 100 0l-9 17q-41 11-82 0z" fill="#240a30"/><path d="M182 668v-32h36v32z" fill="none" stroke="#240a30" stroke-width="3"/><path d="M174 638q26-28 52 0z" fill="#240a30"/><circle class="glow" cx="200" cy="655" r="5" fill="#ffd36a"/></g>
+        <g id="diyas"></g>
+      </svg>
+      <svg class="scene" viewBox="0 0 400 820" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><g id="arch"></g><g id="garlands"></g></svg>
+      <canvas id="petals"></canvas>
+      <div class="names"><h1><span id="n1"></span> <span class="and" data-t="weds"></span> <span id="n2"></span></h1><p><span id="date"></span><br><span id="city"></span></p></div>
+      <div class="sample" id="sample" hidden data-t="sample"></div>
+      <button class="lang" id="lang"></button>
+    </section>
+    <section class="msg"><p id="message"></p><dl class="fam" id="fam"></dl></section>
+    <section class="count" id="count"><p data-t="until"></p><div><b id="cd">0</b><span data-t="d"></span></div><div><b id="ch">0</b><span data-t="h"></span></div><div><b id="cm">0</b><span data-t="m"></span></div><div><b id="cs">0</b><span data-t="s"></span></div></section>
+    <div id="events"></div>
+    <section class="rsvp"><h2 data-t="rsvp"></h2><p data-t="rsvpText"></p>
+      <form id="form">
+        <label><span data-t="yourName"></span><input id="gname" required maxlength="60" autocomplete="name"></label>
+        <label><span data-t="coming"></span><select id="gyes"><option value="1"></option><option value="0"></option></select></label>
+        <label id="gwrap"><span data-t="howMany"></span><input id="gnum" type="number" inputmode="numeric" min="1" max="30" value="2" required></label>
+        <button class="btn fill" data-t="send"></button>
+      </form>
+      <a class="btn wide" id="cal" target="_blank" rel="noopener" data-t="cal"></a>
+    </section>
+    <footer data-t="thanks"></footer>
+  </div>
+</main>
+<script src="couple.js"></script>
+<script>
+const I=window.INVITE,$=id=>document.getElementById(id);
+const T={
+ en:{open:"Tap to open",weds:"weds",sample:"Sample invitation",until:"Until the wedding",d:"days",h:"hours",m:"minutes",s:"seconds",rsvp:"Will you join us?",rsvpText:"Your reply goes to the family on WhatsApp.",yourName:"Your name",coming:"Are you coming?",yes:"Yes, we'll be there",no:"Sorry, can't make it",howMany:"How many people?",send:"Reply on WhatsApp",cal:"Add to Google Calendar",thanks:"We can't wait to see you",map:"Open map",other:"हिंदी"},
+ hi:{open:"खोलने के लिए छुएँ",weds:"संग",sample:"नमूना निमंत्रण",until:"शुभ विवाह में शेष",d:"दिन",h:"घंटे",m:"मिनट",s:"सेकंड",rsvp:"क्या आप आ रहे हैं?",rsvpText:"आपका उत्तर व्हाट्सऐप पर परिवार तक पहुँचेगा।",yourName:"आपका नाम",coming:"क्या आप आएँगे?",yes:"हाँ, हम आएँगे",no:"क्षमा करें, नहीं आ पाएँगे",howMany:"कितने लोग?",send:"व्हाट्सऐप पर उत्तर दें",cal:"गूगल कैलेंडर में जोड़ें",thanks:"आपकी प्रतीक्षा रहेगी",map:"नक्शा देखें",other:"English"}};
+const ICON={
+ mehndi:'<path d="M32 6c14 14 14 32 0 52C18 38 18 20 32 6zM32 16v36M32 28l8-6M32 28l-8-6M32 40l8-6M32 40l-8-6"/>',
+ haldi:'<path d="M10 30h44c0 14-9 24-22 24S10 44 10 30zM6 30h52M22 22c0-8 6-6 6-14M34 22c0-8 6-6 6-14"/>',
+ sangeet:'<path d="M12 18c0-5 9-8 20-8s20 3 20 8v28c0 5-9 8-20 8s-20-3-20-8zM12 18c0 5 9 8 20 8s20-3 20-8M12 24l10 27M32 26v28M52 24L42 51"/>',
+ phere:'<path d="M32 6c3 12 14 15 14 27a14 14 0 0 1-28 0c0-7 5-9 7-15 4 3 5 6 5 9 3-6 4-12 2-21zM8 52h48M14 58h36"/>',
+ reception:'<path d="M14 8h16l-2 18a6 6 0 0 1-12 0zM22 32v22M14 56h16M36 14h16l-2 18a6 6 0 0 1-12 0zM44 38v16M36 56h16"/>'};
+let lang=I.defaultLang==="hi"?"hi":"en";
+const tx=o=>o[lang]||o.en;
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+
+function render(){
+  const t=T[lang];document.documentElement.lang=lang;
+  document.title=tx(I.one)+" "+t.weds+" "+tx(I.two);
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+  $("mono").textContent=lang==="en"?I.one.en[0]+" & "+I.two.en[0]:"शुभ विवाह";
+  $("mono").style.fontSize=lang==="en"?"":"27px";
+  $("n1").textContent=tx(I.one);$("n2").textContent=tx(I.two);$("date").textContent=tx(I.date);$("city").textContent=tx(I.city);
+  $("message").textContent=tx(I.message);$("lang").textContent=t.other;$("sample").hidden=!I.sample;
+  $("gyes").options[0].textContent=t.yes;$("gyes").options[1].textContent=t.no;
+  $("fam").replaceChildren(...I.families.map(f=>{const d=el("div");d.append(el("dt","",tx(f.side)),el("dd","",tx(f.names)));return d}));
+  $("events").replaceChildren(...I.events.map((v,i)=>{
+    const s=el("section","ev "+v.look),a=el("div"),b=el("div");
+    a.append(el("div","num",v.day),el("div","mon",tx(v.month)));
+    const m=el("a","btn",t.map);m.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(v.map);m.target="_blank";m.rel="noopener";
+    b.append(el("h3","",tx(v.name)),el("p","time",tx(v.time)),el("p","",tx(v.place)),el("p","",tx(v.wear)),m);
+    s.append(a,b);
+    s.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICON[v.look]||"")+"</svg>");
+    return s}));
+  let prev=getComputedStyle($("count")).backgroundColor;
+  document.querySelectorAll(".ev").forEach(s=>{s.style.setProperty("--prev",prev);prev=getComputedStyle(s).backgroundColor});
+  const g=d=>new Date(d).toISOString().replace(/[-:]|\.\d{3}/g,"");
+  $("cal").href="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(document.title)+"&dates="+g(I.start)+"/"+g(I.end)+"&location="+encodeURIComponent(tx(I.city));
+}
+// shrink the names until the longer one fits inside the arch
+function fit(){
+  const h=document.querySelector(".names h1"),ids=["n1","n2"];h.style.fontSize="";
+  let size=parseFloat(getComputedStyle(h).fontSize);
+  const tooWide=()=>ids.some(i=>$(i).getBoundingClientRect().width>h.clientWidth||$(i).getClientRects().length>1);
+  while(size>24&&tooWide())h.style.fontSize=(size-=2)+"px";
+}
+function tick(){let s=Math.max(0,Math.floor((new Date(I.start)-Date.now())/1000));$("cd").textContent=Math.floor(s/86400);$("ch").textContent=Math.floor(s%86400/3600);$("cm").textContent=Math.floor(s%3600/60);$("cs").textContent=s%60}
+
+/* scenery */
+const chhatri=(x,y,s)=>{const w=26*s;return `<path d="M${x-w} ${y}h${2*w}v${-5*s}h${-2*w}zM${x-w*.8} ${y-5*s}v${-24*s}h${4*s}v${24*s}zM${x+w*.8} ${y-5*s}v${-24*s}h${-4*s}v${24*s}zM${x-2*s} ${y-5*s}v${-24*s}h${4*s}v${24*s}zM${x-w*1.12} ${y-29*s}h${w*2.24}l${-w*.2} ${-5*s}h${-w*1.84}zM${x-w*.86} ${y-34*s}c0 ${-20*s} ${w*.7} ${-24*s} ${w*.86} ${-38*s}c${w*.16} ${14*s} ${w*.86} ${18*s} ${w*.86} ${38*s}z"/>`};
+const wall=(x,y,w,wins)=>{let p=`<rect x="${x}" y="${y}" width="${w}" height="${602-y}"/>`;for(let i=0;i<wins;i++){const cx=x+w*(i+.5)/wins;p+=`<path class="glow" style="animation-delay:${-(i*7%5)/2}s" d="M${cx-4} ${y+34}v-12q0-7 4-10q4 3 4 10v12z" fill="#ffcf6b"/>`}return p};
+$("far").innerHTML=wall(30,540,110,0)+wall(262,532,110,0)+chhatri(62,540,.7)+chhatri(108,540,.55)+chhatri(292,532,.6)+chhatri(338,532,.8);
+$("near").innerHTML=wall(-10,522,122,5)+wall(292,512,120,5)+wall(20,480,58,2)+wall(330,470,54,2)+chhatri(49,480,1)+chhatri(98,522,.62)+chhatri(357,470,.95)+chhatri(307,512,.62);
+let r="";for(let i=0;i<26;i++){const y=608+i*7.4,w=(60-i*1.6)*(.4+(i*37%10)/12);r+=`<path class="glow" style="animation-delay:${-(i*13%9)/3}s" d="M${200-w+(i*29%17)-8} ${y}h${w*2}" stroke-width="${1.2+i*.05}" opacity=".6"/>`}$("ripples").innerHTML=r;
+$("diyas").innerHTML=[[70,712,1],[322,700,.9],[118,752,1.2],[276,758,1.3],[196,730,1]].map(([x,y,s],i)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle class="glow" style="animation-delay:-${i*.6}s" r="20" cy="-8" fill="url(#halo)"/><path d="M-11 -2q11 12 22 0z" fill="#f08a2c"/><path d="M0-15q6 8 0 13q-6-5 0-13z" fill="#fff0b0"/></g>`).join("");
+// scalloped arch: arcs strung along a pointed curve
+const pts=[],L=[46,300],A=[200,112];const q=(a,b,c,t)=>(1-t)*(1-t)*a+2*(1-t)*t*b+t*t*c;
+for(let i=0;i<=5;i++)pts.push([q(L[0],58,A[0],i/5),q(L[1],158,A[1],i/5)]);
+for(let i=4;i>=0;i--)pts.push([400-pts[i][0],pts[i][1]]);
+let d=`M${pts[0][0]} 830V${pts[0][1]}`;for(let i=1;i<pts.length;i++){const c=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])*.56;d+=`A${c} ${c} 0 0 1 ${pts[i][0]} ${pts[i][1]}`}d+="V830";
+let dots="";for(let y=330;y<820;y+=34)dots+=`<path d="M23 ${y-9}l6 9-6 9-6-9zM377 ${y-9}l6 9-6 9-6-9z"/>`;
+const flower=(x,y,s)=>{let p="";for(let i=0;i<8;i++)p+=`<ellipse cx="${x}" cy="${y-9*s}" rx="${3.4*s}" ry="${8*s}" transform="rotate(${i*45} ${x} ${y})"/>`;return p+`<circle cx="${x}" cy="${y}" r="${3*s}" fill="#c01f5d"/>`};
+$("arch").innerHTML=`<path fill-rule="evenodd" fill="#0c3d42" d="M-40-200H440V860H-40z ${d}z"/><path d="${d}" fill="none" stroke="#f2b441" stroke-width="3"/><g fill="#f2b441">${dots}${flower(74,150,1.5)}${flower(326,150,1.5)}</g>`;
+let g="";[[52,150],[88,96],[126,62],[274,62],[312,96],[348,150]].forEach(([x,len],k)=>{let c="";for(let y=6,i=0;y<len;y+=11,i++)c+=`<circle cx="${x}" cy="${y}" r="7" fill="${i%4===3?"#fff3d6":i%2?"#f7a21b":"#ef7215"}"/><circle cx="${x}" cy="${y}" r="2.6" fill="#c9480c" opacity=".55"/>`;g+=`<g class="sway" style="animation-delay:-${k*.9}s">${c}<path d="M${x} ${len+2}q8 12 0 20q-8-8 0-20z" fill="#c01f5d"/></g>`});$("garlands").innerHTML=g;
+// doors
+const door=()=>{let lat="";for(let y=0;y<9;y++)for(let x=0;x<4;x++){const cx=35+x*43.5,cy=250+y*43.5;lat+=`<path d="M${cx} ${cy-18}l18 18-18 18-18-18z"/><circle cx="${cx}" cy="${cy}" r="5"/>`}
+ let st="";for(let i=0;i<5;i++)st+=`<circle cx="${28+i*36}" cy="700" r="6"/><circle cx="${28+i*36}" cy="786" r="6"/>`;
+ return `<svg viewBox="0 0 200 820" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#f2b441" stroke-width="2"><path d="M13 660V190Q13 100 100 54Q187 100 187 190V660z" fill="#14565b"/><g stroke-width="1.3" opacity=".75">${lat}</g></g><g fill="#f2b441">${flower(100,140,2.6)}${st}</g><path d="M13 716h174v54H13z" fill="#14565b" stroke="#f2b441" stroke-width="2"/></svg>`};
+document.querySelectorAll(".door").forEach(e=>e.innerHTML=door());
+// petals
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function petals(){const c=$("petals"),x=c.getContext("2d");let W,H;const size=()=>{const k=Math.min(2,devicePixelRatio||1);W=c.clientWidth;H=c.clientHeight;c.width=W*k;c.height=H*k;x.setTransform(k,0,0,k,0,0)};size();addEventListener("resize",size);
+ const P=Array.from({length:26},()=>({x:Math.random()*W,y:-Math.random()*H,v:.5+Math.random()*.9,a:Math.random()*6,s:4+Math.random()*5,c:["#ff8fb5","#f7a21b","#ffd36a"][Math.random()*3|0]}));
+ let seen=true;new IntersectionObserver(e=>{const was=seen;seen=e[0].isIntersecting;if(seen&&!was)step()}).observe(c);
+ function step(){if(!seen)return;x.clearRect(0,0,W,H);for(const p of P){p.y+=p.v;p.a+=.02;p.x+=Math.sin(p.a)*.6;if(p.y>H+10){p.y=-10;p.x=Math.random()*W}x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.beginPath();x.ellipse(0,0,p.s,p.s*.55*Math.abs(Math.cos(p.a*1.3))+1,0,0,7);x.fill();x.restore()}requestAnimationFrame(step)}step()}
+
+$("seal").onclick=()=>{$("doors").classList.add("open");$("inside").inert=false;document.body.classList.remove("shut");if(!still)petals()};
+$("lang").onclick=()=>{lang=lang==="en"?"hi":"en";render();fit();document.fonts.ready.then(fit)};
+$("gyes").onchange=()=>{const y=$("gyes").value==="1";$("gwrap").hidden=!y;$("gnum").disabled=!y};
+const reply=()=>{const n=$("gname").value.trim(),y=$("gyes").value==="1",k=$("gnum").value;
+ return lang==="hi"?(y?`नमस्ते! मैं ${n}। ${document.title} के विवाह में हम ${k} लोग आ रहे हैं।`:`नमस्ते! मैं ${n}। क्षमा करें, ${document.title} के विवाह में नहीं आ पाएँगे। हार्दिक शुभकामनाएँ!`)
+ :(y?`Hi! This is ${n}. We're coming to the wedding: ${document.title}. Number of people: ${k}.`:`Hi! This is ${n}. Sorry, we can't make it to the wedding: ${document.title}. Lots of love and best wishes!`)};
+$("form").onsubmit=e=>{e.preventDefault();window.open("https://wa.me/"+I.whatsapp+"?text="+encodeURIComponent(reply()),"_blank","noopener")};
+render();fit();document.fonts.ready.then(fit);addEventListener("resize",fit);tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
