@@ -98,6 +98,10 @@ input,select{width:100%;min-height:52px;padding:8px 14px;border:1.5px solid #6b8
 .btn.fill{background:var(--rani);border-color:var(--rani);color:#fff;width:100%;min-height:54px;border-radius:27px}
 .btn.wide{width:100%;margin-top:14px;min-height:54px;border-radius:27px}
 footer{background:var(--rani);color:#fff;text-align:center;padding:40px 28px 48px;font-family:var(--display);font-size:28px}
+.order{padding:52px 28px 60px;background:var(--teal);color:#fff6e6;text-align:center}
+.order h2{font-size:32px;color:var(--gold)}
+.order p{margin:10px 0 22px}
+.order .btn{background:var(--gold);border-color:var(--gold);color:#3a1600;min-height:54px;border-radius:27px;padding:6px 30px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.door{transition-duration:.01s}.doors{transition:none}}
 </style>
 </head>
@@ -142,14 +146,19 @@ footer{background:var(--rani);color:#fff;text-align:center;padding:40px 28px 48p
       <a class="btn wide" id="cal" target="_blank" rel="noopener" data-t="cal"></a>
     </section>
     <footer data-t="thanks"></footer>
+    <section class="order" id="order" hidden>
+      <h2 data-t="orderHead"></h2>
+      <p data-t="orderText"></p>
+      <a class="btn" href="https://ig.me/m/nyota.shaadi.invites" target="_blank" rel="noopener" data-t="orderBtn"></a>
+    </section>
   </div>
 </main>
 <script src="couple.js"></script>
 <script>
 const I=window.INVITE,$=id=>document.getElementById(id);
 const T={
- en:{open:"Tap to open",weds:"weds",sample:"Sample invitation",until:"Until the wedding",d:"days",h:"hours",m:"minutes",s:"seconds",rsvp:"Will you join us?",rsvpText:"Your reply goes to the family on WhatsApp.",yourName:"Your name",coming:"Are you coming?",yes:"Yes, we'll be there",no:"Sorry, can't make it",howMany:"How many people?",send:"Reply on WhatsApp",cal:"Add to Google Calendar",thanks:"We can't wait to see you",map:"Open map",other:"हिंदी"},
- hi:{open:"खोलने के लिए छुएँ",weds:"संग",sample:"नमूना निमंत्रण",until:"शुभ विवाह में शेष",d:"दिन",h:"घंटे",m:"मिनट",s:"सेकंड",rsvp:"क्या आप आ रहे हैं?",rsvpText:"आपका उत्तर व्हाट्सऐप पर परिवार तक पहुँचेगा।",yourName:"आपका नाम",coming:"क्या आप आएँगे?",yes:"हाँ, हम आएँगे",no:"क्षमा करें, नहीं आ पाएँगे",howMany:"कितने लोग?",send:"व्हाट्सऐप पर उत्तर दें",cal:"गूगल कैलेंडर में जोड़ें",thanks:"आपकी प्रतीक्षा रहेगी",map:"नक्शा देखें",other:"English"}};
+ en:{open:"Tap to open",weds:"weds",sample:"Sample invitation",until:"Until the wedding",d:"days",h:"hours",m:"minutes",s:"seconds",rsvp:"Will you join us?",rsvpText:"Your reply goes to the family on WhatsApp.",yourName:"Your name",coming:"Are you coming?",yes:"Yes, we'll be there",no:"Sorry, can't make it",howMany:"How many people?",send:"Reply on WhatsApp",cal:"Add to Google Calendar",thanks:"We can't wait to see you",map:"Open map",orderHead:"Want this for your wedding?",orderText:"Your names, functions, maps and RSVP, in Hindi and English. ₹999, ready in 24 hours.",orderBtn:"Order on Instagram",other:"हिंदी"},
+ hi:{open:"खोलने के लिए छुएँ",weds:"संग",sample:"नमूना निमंत्रण",until:"शुभ विवाह में शेष",d:"दिन",h:"घंटे",m:"मिनट",s:"सेकंड",rsvp:"क्या आप आ रहे हैं?",rsvpText:"आपका उत्तर व्हाट्सऐप पर परिवार तक पहुँचेगा।",yourName:"आपका नाम",coming:"क्या आप आएँगे?",yes:"हाँ, हम आएँगे",no:"क्षमा करें, नहीं आ पाएँगे",howMany:"कितने लोग?",send:"व्हाट्सऐप पर उत्तर दें",cal:"गूगल कैलेंडर में जोड़ें",thanks:"आपकी प्रतीक्षा रहेगी",map:"नक्शा देखें",orderHead:"अपनी शादी के लिए ऐसा निमंत्रण चाहिए?",orderText:"आपके नाम, सभी कार्यक्रम, मैप और RSVP, हिंदी और अंग्रेज़ी में। ₹999, 24 घंटे में तैयार।",orderBtn:"इंस्टाग्राम पर ऑर्डर करें",other:"English"}};
 const ICON={
  mehndi:'<path d="M32 6c14 14 14 32 0 52C18 38 18 20 32 6zM32 16v36M32 28l8-6M32 28l-8-6M32 40l8-6M32 40l-8-6"/>',
  haldi:'<path d="M10 30h44c0 14-9 24-22 24S10 44 10 30zM6 30h52M22 22c0-8 6-6 6-14M34 22c0-8 6-6 6-14"/>',
@@ -167,7 +176,7 @@ function render(){
   $("mono").textContent=lang==="en"?I.one.en[0]+" & "+I.two.en[0]:"शुभ विवाह";
   $("mono").style.fontSize=lang==="en"?"":"27px";
   $("n1").textContent=tx(I.one);$("n2").textContent=tx(I.two);$("date").textContent=tx(I.date);$("city").textContent=tx(I.city);
-  $("message").textContent=tx(I.message);$("lang").textContent=t.other;$("sample").hidden=!I.sample;
+  $("message").textContent=tx(I.message);$("lang").textContent=t.other;$("sample").hidden=$("order").hidden=!I.sample;
   $("gyes").options[0].textContent=t.yes;$("gyes").options[1].textContent=t.no;
   $("fam").replaceChildren(...I.families.map(f=>{const d=el("div");d.append(el("dt","",tx(f.side)),el("dd","",tx(f.names)));return d}));
   $("events").replaceChildren(...I.events.map((v,i)=>{
